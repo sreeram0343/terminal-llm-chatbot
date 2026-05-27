@@ -1,13 +1,16 @@
 # Terminal LLM Chatbot
 
-A simple command-line chatbot powered by OpenAI's language models.
+A powerful command-line chatbot powered by OpenAI's language models with conversation memory and advanced features.
 
 ## Features
 
 - 🤖 Real-time chat with OpenAI's LLM
-- 💬 Simple terminal interface
-- 🎯 Stateless Q&A (no conversation memory)
+- 💬 **Conversation Memory** - Multi-turn chat with context awareness
+- 📋 Command support (`/help`, `/clear`, `/save`, `/load`, etc.)
+- 💾 Save and load conversation history
 - ⚙️ Easy configuration via environment variables
+- 📊 Conversation status tracking
+- 🎯 Customizable system prompts
 
 ## Setup
 
@@ -45,37 +48,100 @@ python main.py
 
 ### Commands
 
-- Type your message and press Enter to chat
-- Type `exit`, `quit`, or `q` to close the chatbot
-- Press `Ctrl+C` to forcefully exit
+| Command | Description |
+|---------|-------------|
+| `/help` | Show all available commands |
+| `/clear` | Clear conversation history and start fresh |
+| `/new` | Start a new conversation |
+| `/status` | Show conversation statistics |
+| `/save [filename]` | Save current conversation to a file |
+| `/load <filename>` | Load a previously saved conversation |
+| `/list` | List all saved conversations |
+| `/exit` | Exit the chatbot |
 
-### Example
+### Example Session
 
 ```
 ==================================================
-Terminal LLM Chatbot
+🤖 Terminal LLM Chatbot
 ==================================================
-Type 'exit' or 'quit' to close the chatbot.
+Type '/help' for commands or start chatting!
 
-You: What is the capital of France?
+You: What is machine learning?
 
-Chatbot: The capital of France is Paris.
+🤖 Chatbot: Machine learning is a subset of artificial intelligence 
+that enables systems to learn and improve from experience without being 
+explicitly programmed...
 
-You: exit
-Goodbye!
+You: Can you explain neural networks?
+
+🤖 Chatbot: Neural networks are computing systems inspired by biological
+neural networks...
+[Previous context is remembered!]
+
+You: /save ml_discussion
+
+💾 Conversation saved to: conversations/chat_history_20260527_143022.json
+
+You: /status
+
+📊 Conversation Status:
+  Messages exchanged: 4
+  Model: gpt-3.5-turbo
+
+You: /exit
+
+👋 Goodbye!
 ```
+
+## Key Features Explained
+
+### 💬 Conversation Memory
+
+The chatbot maintains conversation history, so it understands context from previous messages. Each follow-up question is aware of what you discussed earlier.
+
+```
+You: Tell me about Python
+Chatbot: [Explains Python...]
+
+You: What are its use cases?
+Chatbot: [Answers with Python-specific use cases - context is remembered!]
+```
+
+### 💾 Save/Load Conversations
+
+Save interesting conversations and load them later:
+
+```bash
+/save interesting_discussion.json
+/load interesting_discussion.json
+```
+
+Saved conversations are stored in the `conversations/` directory as JSON files.
+
+### 📊 Conversation Status
+
+Track how many messages you've exchanged:
+
+```
+/status
+```
+
+Shows message count and the model being used.
 
 ## File Structure
 
 ```
 terminal-llm-chatbot/
-├── main.py            # Entry point
-├── chatbot.py         # Chatbot logic
-├── config.py          # Configuration management
-├── requirements.txt   # Python dependencies
-├── .env               # Environment variables (not tracked by git)
-├── .gitignore         # Git ignore rules
-└── README.md          # Documentation
+├── main.py               # Entry point
+├── chatbot.py            # Chatbot logic with memory
+├── utils.py              # Command handler & utilities
+├── config.py             # Configuration management
+├── requirements.txt      # Python dependencies
+├── .env                  # Environment variables (not tracked)
+├── .gitignore            # Git ignore rules
+├── conversations/        # Saved conversation history (auto-created)
+└── README.md             # Documentation
 ```
 
 ## Troubleshooting
@@ -91,19 +157,26 @@ terminal-llm-chatbot/
 - If you hit rate limits, OpenAI will return an error
 - Check your API usage at https://platform.openai.com/account/usage/overview
 
-### Connection Errors
+### Conversation Not Loading
 
-- Verify your internet connection
-- Check if OpenAI services are operational at https://status.openai.com/
+- Ensure the filename is correct
+- Check that the file exists in the `conversations/` directory
+- Use `/list` to see available conversations
+
+## Performance Tips
+
+- **Clear history periodically** - Long conversation histories may slow down API responses
+- **Use `/status`** - Monitor your conversation size
+- **Choose appropriate models** - `gpt-3.5-turbo` is faster and cheaper than `gpt-4`
 
 ## Future Enhancements
 
-- [ ] Conversation memory (multi-turn chat)
-- [ ] Streaming responses
-- [ ] Save/load conversation history
+- [ ] Streaming responses for faster output
+- [ ] Token counting to monitor API costs
+- [ ] Support for other LLM providers (Claude, Ollama, etc.)
+- [ ] Conversation search functionality
 - [ ] Multiple conversation threads
-- [ ] Token counting
-- [ ] Support for other LLM providers
+- [ ] Custom system prompts per conversation
 
 ## License
 
